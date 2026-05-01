@@ -6,6 +6,7 @@ from collections import Counter
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from lib.types import FullLead
 from lib.url_normalise import normalise_linkedin
+from lib.templates._assets import LOGO_DATA_URI, RUBIK_FONT_DATA_URI
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
 
@@ -45,5 +46,7 @@ def render_html(leads: list[FullLead], output_path: Path) -> None:
         leads_json=json.dumps(views, ensure_ascii=False),
         counts={"STRONG": counts.get("STRONG", 0), "MEDIUM": counts.get("MEDIUM", 0), "THIN": counts.get("THIN", 0)},
         sectors=sectors,
+        logo_data_uri=LOGO_DATA_URI,
+        rubik_font_data_uri=RUBIK_FONT_DATA_URI,
     )
     output_path.write_text(html, encoding="utf-8")
