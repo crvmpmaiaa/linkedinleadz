@@ -8,7 +8,7 @@ from lib.cache import Cache
 from lib.config import APOLLO_API_KEY
 
 log = logging.getLogger(__name__)
-URL = "https://api.apollo.io/v1/people/match"
+URL = "https://api.apollo.io/api/v1/people/match"
 
 
 def _fetch(linkedin_url: str) -> Optional[dict]:
@@ -20,7 +20,7 @@ def _fetch(linkedin_url: str) -> Optional[dict]:
                 "Content-Type": "application/json",
                 "X-Api-Key": APOLLO_API_KEY,
             },
-            json={"linkedin_url": linkedin_url},
+            params={"linkedin_url": linkedin_url},
             timeout=15,
         )
         if resp.status_code != 200:

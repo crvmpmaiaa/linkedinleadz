@@ -96,7 +96,9 @@ def load_template(xlsx_path: Path) -> MessageTemplate:
         log.warning("template parse failure: marker line missing — using fallback")
         return _fallback()
 
-    # Body = rows after marker, until we hit a sector header or "PERSONALISATION TIPS" line
+    # Body = rows after marker, until we hit a sector header or "PERSONALISATION TIPS" line.
+    # A single cell may contain multiple lines separated by '\n' (Spencer authored the
+    # template body as one multi-line cell), so we expand each cell into its component lines.
     body_lines: list[str] = []
     sector_start = len(rows)
     for i in range(marker_idx + 1, len(rows)):
@@ -110,7 +112,7 @@ def load_template(xlsx_path: Path) -> MessageTemplate:
         if "PERSONALISATION TIPS" in r:
             sector_start = i + 1
             continue
-        body_lines.append(r)
+        body_lines.extend(r.split("\n"))
 
     body = "\n".join(body_lines).strip()
     if len([l for l in body_lines if l.strip()]) < 3:

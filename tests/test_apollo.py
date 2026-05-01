@@ -10,7 +10,7 @@ def test_match_happy_path(tmp_path: Path):
     cache = Cache(tmp_path)
     responses.add(
         responses.POST,
-        "https://api.apollo.io/v1/people/match",
+        "https://api.apollo.io/api/v1/people/match",
         json={"person": {
             "title": "Owner",
             "seniority": "owner",
@@ -40,7 +40,7 @@ def test_match_404_returns_none(tmp_path: Path):
     cache = Cache(tmp_path)
     responses.add(
         responses.POST,
-        "https://api.apollo.io/v1/people/match",
+        "https://api.apollo.io/api/v1/people/match",
         status=404,
     )
     assert match("https://www.linkedin.com/in/nobody", cache) is None
@@ -51,7 +51,7 @@ def test_match_uses_cache_on_second_call(tmp_path: Path):
     cache = Cache(tmp_path)
     responses.add(
         responses.POST,
-        "https://api.apollo.io/v1/people/match",
+        "https://api.apollo.io/api/v1/people/match",
         json={"person": {"title": "X", "linkedin_url": "u"}},
         status=200,
     )
