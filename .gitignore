@@ -8,3 +8,9 @@ cache/
 leads.html
 .DS_Store
 .superpowers/
+
+# Sensitive — never push to a public repo
+spencer_wstr_leads.xlsx
+*_wstr_leads.xlsx
+wstr-lead-engine/
+wstr-lead-engine*.tar.gz
