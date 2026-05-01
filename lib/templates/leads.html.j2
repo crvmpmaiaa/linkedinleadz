@@ -2,114 +2,153 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>WSTR Leads · {{ leads|length }} prospects</title>
+<title>WeSpeakToRobots · {{ leads|length }} leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="icon" href="https://www.wespeaktorobots.ai/images/logo.png">
 <style>
   :root {
-    --bg: #0f1419; --card: #1a2028; --card-2: #1f2731;
-    --border: #2a3340; --text: #e8ecf2; --muted: #7a8290;
-    --accent: #4f8cff; --accent-soft: #4f8cff22;
-    --green: #22c55e; --amber: #f59e0b; --grey: #5a6370;
-    --quote-bg: #0a0e13;
+    --bg: #000000; --card: #07112B; --card-2: #0c1a3d;
+    --border: #1a2a52; --text: #ffffff; --muted: #8a93b0;
+    --accent: #50FA9E; --accent-soft: rgba(80, 250, 158, 0.13);
+    --accent-dim: rgba(80, 250, 158, 0.4);
+    --green: #50FA9E; --amber: #f5b54a; --grey: #4d4d4d;
+    --quote-bg: #050a18;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    margin: 0; font-family: 'Rubik', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     background: var(--bg); color: var(--text); height: 100vh; overflow: hidden;
+    font-weight: 400;
   }
   header {
-    display: flex; align-items: center; gap: 16px; padding: 12px 20px;
-    background: var(--card); border-bottom: 1px solid var(--border); height: 56px;
+    display: flex; align-items: center; gap: 18px; padding: 14px 24px;
+    background: var(--card); border-bottom: 1px solid var(--border); height: 64px;
   }
-  header h1 { font-size: 14px; font-weight: 600; margin: 0; letter-spacing: 0.3px; }
-  header .counts { color: var(--muted); font-size: 12px; }
-  header .counts span { margin-right: 12px; }
+  header .brand {
+    display: flex; align-items: center; gap: 10px; font-weight: 600;
+    font-size: 15px; letter-spacing: 0.2px; color: var(--text);
+  }
+  header .brand img { height: 28px; width: 28px; object-fit: contain; }
+  header .brand .leads-badge {
+    color: var(--accent); font-weight: 500; font-size: 13px;
+    padding: 3px 10px; border: 1px solid var(--accent-dim);
+    border-radius: 9999px; background: var(--accent-soft);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  header .counts { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  header .counts span { margin-right: 14px; }
+  header .spacer { flex: 1; }
   header select, header input[type="text"] {
     background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-    padding: 6px 10px; border-radius: 6px; font-size: 12px; outline: none;
+    padding: 7px 14px; border-radius: 9999px; font-size: 12px; outline: none;
+    font-family: inherit;
   }
+  header select:hover, header input[type="text"]:focus { border-color: var(--accent-dim); }
   header input[type="text"] { width: 220px; }
-  main { display: flex; height: calc(100vh - 56px); }
+  main { display: flex; height: calc(100vh - 64px); }
   aside.list {
-    width: 320px; border-right: 1px solid var(--border);
+    width: 340px; border-right: 1px solid var(--border);
     overflow-y: auto; background: var(--card);
   }
   .row {
-    padding: 10px 14px; border-bottom: 1px solid var(--border);
+    padding: 12px 18px; border-bottom: 1px solid var(--border);
     cursor: pointer; border-left: 3px solid transparent;
+    transition: background 0.12s ease;
   }
   .row:hover { background: var(--card-2); }
   .row.selected { border-left-color: var(--accent); background: var(--card-2); }
-  .row.sent { opacity: 0.45; }
-  .row .name { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
-  .row .meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .row.sent { opacity: 0.4; }
+  .row .name { font-size: 14px; font-weight: 500; margin-bottom: 5px; color: var(--text); }
+  .row .meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-  .dot.STRONG { background: var(--green); }
+  .dot.STRONG { background: var(--accent); box-shadow: 0 0 8px var(--accent-dim); }
   .dot.MEDIUM { background: var(--amber); }
   .dot.THIN { background: var(--grey); }
   .chip {
-    display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    display: inline-block; font-size: 10px; padding: 2px 9px; border-radius: 9999px;
     background: var(--accent-soft); color: var(--accent);
-    border: 1px solid var(--accent)44; text-transform: capitalize;
+    border: 1px solid var(--accent-dim); text-transform: capitalize;
+    font-weight: 500;
   }
   section.detail {
-    flex: 1; overflow-y: auto; padding: 28px 36px;
+    flex: 1; overflow-y: auto; padding: 36px 44px;
   }
-  .detail h2 { margin: 0 0 4px 0; font-size: 22px; }
-  .detail .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-  .pills { display: flex; gap: 8px; margin-bottom: 28px; }
+  .detail h2 { margin: 0 0 6px 0; font-size: 26px; font-weight: 600; letter-spacing: -0.2px; }
+  .detail .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .pills { display: flex; gap: 10px; margin-bottom: 32px; }
   .pill {
-    font-size: 11px; padding: 4px 10px; border-radius: 12px; border: 1px solid;
-    text-transform: uppercase; letter-spacing: 0.5px;
+    font-size: 11px; padding: 5px 14px; border-radius: 9999px; border: 1px solid;
+    text-transform: uppercase; letter-spacing: 0.7px; font-weight: 500;
   }
-  .pill.STRONG { color: var(--green); border-color: var(--green)44; background: var(--green)22; }
-  .pill.MEDIUM { color: var(--amber); border-color: var(--amber)44; background: var(--amber)22; }
-  .pill.THIN { color: var(--grey); border-color: var(--grey)44; background: var(--grey)22; }
-  .pill.sector { color: var(--accent); border-color: var(--accent)44; background: var(--accent-soft); }
+  .pill.STRONG { color: var(--accent); border-color: var(--accent-dim); background: var(--accent-soft); }
+  .pill.MEDIUM { color: var(--amber); border-color: rgba(245, 181, 74, 0.4); background: rgba(245, 181, 74, 0.13); }
+  .pill.THIN { color: #9aa0b3; border-color: rgba(154, 160, 179, 0.4); background: rgba(154, 160, 179, 0.13); }
+  .pill.sector { color: var(--accent); border-color: var(--accent-dim); background: var(--accent-soft); }
   .label {
     font-size: 10px; color: var(--muted); text-transform: uppercase;
-    letter-spacing: 1px; margin-bottom: 8px;
+    letter-spacing: 1.2px; margin-bottom: 10px; font-weight: 500;
   }
-  .blurb { font-size: 14px; line-height: 1.55; margin-bottom: 28px; }
-  ul.signals { list-style: none; padding: 0; margin: 0 0 28px; }
-  ul.signals li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-  ul.signals li a { color: var(--accent); text-decoration: none; }
-  ul.signals li .snip { color: var(--muted); display: block; margin-top: 3px; font-size: 12px; }
+  .blurb { font-size: 15px; line-height: 1.6; margin-bottom: 32px; color: var(--text); }
+  ul.signals { list-style: none; padding: 0; margin: 0 0 32px; }
+  ul.signals li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  ul.signals li a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  ul.signals li a:hover { text-decoration: underline; }
+  ul.signals li .snip { color: var(--muted); display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; }
   .thin-notice {
-    background: var(--amber)22; border-left: 3px solid var(--amber);
-    padding: 10px 14px; font-size: 13px; margin-bottom: 28px; color: #ffd9a0;
+    background: rgba(245, 181, 74, 0.12); border-left: 3px solid var(--amber);
+    padding: 12px 16px; font-size: 13px; margin-bottom: 32px; color: #ffe0a8;
+    border-radius: 0 8px 8px 0;
   }
   .draft-box {
-    background: var(--quote-bg); border-left: 3px solid var(--accent);
-    padding: 16px 20px; border-radius: 4px; margin-bottom: 16px;
-    white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, monospace;
-    font-size: 13px; line-height: 1.6;
+    background: var(--quote-bg); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 18px 22px; border-radius: 0 12px 12px 0; margin-bottom: 18px;
+    white-space: pre-wrap;
+    font-family: 'Rubik', sans-serif; font-weight: 400;
+    font-size: 14px; line-height: 1.65; color: var(--text);
   }
-  .actions { display: flex; gap: 10px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
   button {
-    background: var(--accent); color: white; border: 0; padding: 8px 16px;
-    border-radius: 6px; font-size: 13px; cursor: pointer;
+    background: var(--accent); color: #000; border: 0; padding: 10px 22px;
+    border-radius: 9999px; font-size: 13px; cursor: pointer;
+    font-family: inherit; font-weight: 600; letter-spacing: 0.2px;
+    transition: transform 0.08s ease, box-shadow 0.12s ease;
   }
+  button:hover { box-shadow: 0 0 0 4px var(--accent-soft); }
+  button:active { transform: scale(0.97); }
   button.ghost {
-    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    background: #090909; color: var(--text); border: 1px solid #4D4D4D;
   }
-  .empty { padding: 100px 40px; text-align: center; color: var(--muted); }
-  .kbd-help { font-size: 11px; color: var(--muted); margin-top: 24px; }
+  button.ghost:hover { border-color: var(--accent-dim); box-shadow: none; }
+  .empty { padding: 120px 40px; text-align: center; color: var(--muted); font-size: 14px; }
+  .kbd-help { font-size: 11px; color: var(--muted); margin-top: 32px; }
   .kbd-help kbd {
-    background: var(--card-2); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--border);
-    font-family: monospace; font-size: 10px;
+    background: var(--card-2); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border);
+    font-family: 'Rubik', monospace; font-size: 10px; color: var(--text);
   }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--card-2); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border); }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>WSTR Leads</h1>
+  <div class="brand">
+    <img src="https://www.wespeaktorobots.ai/images/logo.png" alt="WeSpeakToRobots">
+    <span>WeSpeakToRobots</span>
+    <span class="leads-badge">Leads</span>
+  </div>
   <div class="counts">
     <span>{{ leads|length }} total</span>
-    <span style="color: var(--green);">● {{ counts.STRONG }} strong</span>
+    <span style="color: var(--accent);">● {{ counts.STRONG }} strong</span>
     <span style="color: var(--amber);">● {{ counts.MEDIUM }} medium</span>
-    <span style="color: var(--grey);">● {{ counts.THIN }} thin</span>
+    <span style="color: #9aa0b3;">● {{ counts.THIN }} thin</span>
   </div>
+  <span class="spacer"></span>
   <select id="sector-filter">
     <option value="">All sectors</option>
     {% for s in sectors %}<option value="{{ s }}">{{ s|replace("_"," ")|title }}</option>{% endfor %}
